@@ -32,6 +32,11 @@ abrir() {
         echo -e "  \e[1;32mpgadmin\e[0m   - Abre o painel do pgAdmin 4 no Navegador"
         echo -e "  \e[1;32mcode\e[0m      - Abre o Visual Studio Code"
         echo -e "  \e[1;32mvscode\e[0m    - Alias compatível para o VS Code"
+        echo -e "  \e[1;32mk6\e[0m       - Abre o k6 Studio"
+        echo -e "  \e[1;32mpostman\e[0m  - Abre o Postman"
+        echo -e "  \e[1;32midea\e[0m     - Abre o IntelliJ IDEA"
+        echo -e "  \e[1;32mpycharm\e[0m - Abre o PyCharm"
+        echo -e "  \e[1;32mqualquer comando no PATH\e[0m - tenta iniciar o programa pelo nome"
         echo ""
         echo -e "\e[1;35m============================================================\e[0m"
         return 0
@@ -107,9 +112,58 @@ abrir() {
             fi
             ;;
 
+        "k6"|"k6-studio")
+            echo -e "➡️ \e[1;32mk6 Studio\e[0m"
+            if command -v k6-studio >/dev/null 2>&1; then
+                k6-studio "${@:2}" &>/dev/null &
+                echo -e "   \e[1;32m✅ k6 Studio aberto com sucesso.\e[0m"
+            else
+                echo -e "   \e[1;31m[ERRO] k6 Studio não encontrado.\e[0m"
+            fi
+            ;;
+
+        "postman")
+            echo -e "➡️ \e[1;32mPostman\e[0m"
+            if command -v postman >/dev/null 2>&1; then
+                postman "${@:2}" &>/dev/null &
+                echo -e "   \e[1;32m✅ Postman aberto com sucesso.\e[0m"
+            else
+                echo -e "   \e[1;31m[ERRO] Postman não encontrado.\e[0m"
+            fi
+            ;;
+
+        "idea"|"intellij")
+            echo -e "➡️ \e[1;32mIntelliJ IDEA\e[0m"
+            if command -v idea >/dev/null 2>&1; then
+                idea "${@:2}" &>/dev/null &
+                echo -e "   \e[1;32m✅ IntelliJ IDEA aberto com sucesso.\e[0m"
+            else
+                echo -e "   \e[1;31m[ERRO] IntelliJ IDEA não encontrado.\e[0m"
+            fi
+            ;;
+
+        "pycharm")
+            echo -e "➡️ \e[1;32mPyCharm\e[0m"
+            if command -v pycharm >/dev/null 2>&1; then
+                pycharm "${@:2}" &>/dev/null &
+                echo -e "   \e[1;32m✅ PyCharm aberto com sucesso.\e[0m"
+            else
+                echo -e "   \e[1;31m[ERRO] PyCharm não encontrado.\e[0m"
+            fi
+            ;;
+
         *)
-            echo -e "   \e[1;31m❌ [OPÇÃO INVÁLIDA] Ferramenta '$1' desconhecida.\e[0m"
-            echo -e "   Digite \e[1;32mabrir\e[0m sem parâmetros para consultar as opções válidas."
+            # Para os demais programas instalados, usa diretamente o comando
+            # informado. Assim, ferramentas adicionadas por APT, Snap, Conda,
+            # npm, Coursier ou instalação manual não precisam de um case próprio.
+            if command -v "$escolha" >/dev/null 2>&1; then
+                echo -e "➡️ \e[1;32mPrograma: $escolha\e[0m"
+                "$escolha" "${@:2}" &>/dev/null &
+                echo -e "   \e[1;32m✅ Comando iniciado em segundo plano.\e[0m"
+            else
+                echo -e "   \e[1;31m❌ [PROGRAMA NÃO ENCONTRADO] '$1' não é uma opção conhecida nem um comando disponível no PATH.\e[0m"
+                echo -e "   Digite \e[1;32mabrir\e[0m sem parâmetros para ver as opções com atalhos próprios."
+            fi
             ;;
     esac
 

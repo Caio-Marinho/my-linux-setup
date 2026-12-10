@@ -241,7 +241,7 @@ info() {
             echo ""
             ;;
 
-        abrir|abrir-dev|dev|toolbox|mysql|mongo|pgadmin|code|vscode)
+        abrir|abrir-dev|dev|toolbox|mysql|mongo|pgadmin|code|vscode|k6|k6-studio|postman|idea|intellij|pycharm)
             echo ""
             echo -e "\e[1;35m============================================================\e[0m"
             echo -e "\e[1;34m      🚀 ABRIR FERRAMENTAS DE DESENVOLVIMENTO      \e[0m"
@@ -265,12 +265,22 @@ info() {
             echo -e "   • \e[1;36mmongo\e[0m — abre o MongoDB Compass"
             echo -e "   • \e[1;36mpgadmin\e[0m — abre o pgAdmin no navegador"
             echo -e "   • \e[1;36mcode\e[0m / \e[1;36mvscode\e[0m — abre o VS Code"
+            echo -e "   • \e[1;36mk6\e[0m / \e[1;36mk6-studio\e[0m — abre o k6 Studio"
+            echo -e "   • \e[1;36mpostman\e[0m — abre o Postman"
+            echo -e "   • \e[1;36midea\e[0m / \e[1;36mintellij\e[0m — abre o IntelliJ IDEA"
+            echo -e "   • \e[1;36mpycharm\e[0m — abre o PyCharm"
+            echo -e "   • Qualquer comando disponível no PATH também pode ser iniciado com \e[1;36mabrir <comando> [argumentos]\e[0m"
             echo ""
             echo -e "\e[1;33m4. EXEMPLOS:\e[0m"
             echo -e "   • \e[1;36mabrir toolbox\e[0m"
             echo -e "   • \e[1;36mabrir-dev mysql\e[0m"
             echo -e "   • \e[1;36mabrir pgadmin\e[0m"
             echo -e "   • \e[1;36mabrir code\e[0m"
+            echo -e "   • \e[1;36mabrir k6\e[0m"
+            echo -e "   • \e[1;36mabrir postman\e[0m"
+            echo -e "   • \e[1;36mabrir idea\e[0m"
+            echo -e "   • \e[1;36mabrir pycharm\e[0m"
+            echo -e "   • \e[1;36mabrir firefox\e[0m — exemplo de abertura de outro aplicativo instalado"
             echo ""
             ;;
 

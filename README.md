@@ -84,7 +84,7 @@ recarregar
 
 ### Abrir aplicativos
 
-Use `abrir` seguido da ferramenta desejada. Os nomes disponíveis dependem do script e dos aplicativos instalados; consulte `info` e o próprio `.abrir-dev.sh`.
+Use `abrir` seguido da ferramenta desejada. O menu inclui atalhos próprios para Toolbox, MySQL Workbench, MongoDB Compass, pgAdmin, VS Code, k6 Studio, Postman, IntelliJ IDEA e PyCharm. Os novos atalhos são `abrir k6`, `abrir postman`, `abrir idea` e `abrir pycharm`; também é possível passar argumentos de projeto, por exemplo `abrir idea ~/projetos/meu-projeto`. Para outros programas executáveis encontrados no `PATH`, use `abrir <comando> [argumentos]`, por exemplo `abrir firefox`. Consulte `info abrir` e `.abrir-dev.sh`.
 
 ### Túneis
 
