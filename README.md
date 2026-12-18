@@ -54,6 +54,7 @@ bash ~/.bash_functions/.instalar.sh sistema
 bash ~/.bash_functions/.instalar.sh conda
 bash ~/.bash_functions/.instalar.sh java
 bash ~/.bash_functions/.instalar.sh node
+bash ~/.bash_functions/.instalar.sh go
 bash ~/.bash_functions/.instalar.sh linguagens
 bash ~/.bash_functions/.instalar.sh bancos
 bash ~/.bash_functions/.instalar.sh visuais
@@ -62,7 +63,7 @@ bash ~/.bash_functions/.instalar.sh kubernetes
 bash ~/.bash_functions/.instalar.sh gcc
 ```
 
-O instalador reúne ferramentas de sistema, Conda/Miniforge, Java, Node.js, Scala, .NET, bancos de dados, aplicativos gráficos, Codex CLI, Kubernetes (`kubectl`, Minikube e Kompose) e compiladores C/C++. Consulte `info instalar` para ver os aliases aceitos e os comandos detalhados.
+O instalador reúne ferramentas de sistema, Conda/Miniforge, Java, Node.js, Go via Snap (`go`/`golang`), Scala, .NET, bancos de dados, aplicativos gráficos, Codex CLI, Kubernetes (`kubectl`, Minikube e Kompose) e compiladores C/C++. Go usa o canal Snap estável com confinamento clássico. Consulte `info instalar` e `info go` para ver os comandos detalhados.
 
 O script foi preparado para Ubuntu/WSL com Bash, APT, `sudo` e acesso à internet. Alguns módulos usam Snap ou repositórios oficiais dos fornecedores. A instalação de ferramentas não faz backup de arquivos, bancos de dados nem ambientes Conda de projetos.
 
@@ -72,7 +73,7 @@ O script foi preparado para Ubuntu/WSL com Bash, APT, `sudo` e acesso à interne
 atualizar
 ```
 
-O fluxo exibe dez etapas: sistema, Conda, Java, Node.js, Scala/.NET, bancos de dados, aplicativos gráficos, Codex CLI, Kubernetes e GCC. Para módulos ausentes, tenta chamar o instalador correspondente. Alguns comandos de sistema podem pedir a senha do `sudo`; o Conda pode pedir a aceitação interativa dos termos dos canais configurados. Veja `info atualizar` para a sequência e os comandos subjacentes.
+O fluxo exibe dez etapas: sistema e Snap (incluindo Go), Conda, Java, Node.js, Scala/.NET, bancos de dados, aplicativos gráficos, Codex CLI, Kubernetes e GCC. O comando `atualizar go` atualiza apenas o Go pelo Snap; o comando geral `atualizar` atualiza Go junto com os demais Snaps. Para módulos ausentes, tenta chamar o instalador correspondente. Alguns comandos de sistema podem pedir a senha do `sudo`; o Conda pode pedir a aceitação interativa dos termos dos canais configurados. Veja `info atualizar` e `info go` para os comandos detalhados.
 
 Para recarregar as funções e aliases definidos nesta pasta:
 
@@ -84,7 +85,7 @@ recarregar
 
 ### Abrir aplicativos
 
-Use `abrir` seguido da ferramenta desejada. O menu inclui atalhos próprios para Toolbox, MySQL Workbench, MongoDB Compass, pgAdmin, VS Code, k6 Studio, Postman, IntelliJ IDEA e PyCharm. Os novos atalhos são `abrir k6`, `abrir postman`, `abrir idea` e `abrir pycharm`; também é possível passar argumentos de projeto, por exemplo `abrir idea ~/projetos/meu-projeto`. Para outros programas executáveis encontrados no `PATH`, use `abrir <comando> [argumentos]`, por exemplo `abrir firefox`. Consulte `info abrir` e `.abrir-dev.sh`.
+Use `abrir` seguido da ferramenta desejada. O menu inclui atalhos próprios para Toolbox, MySQL Workbench, MongoDB Compass, pgAdmin, VS Code, k6 Studio, Postman, IntelliJ IDEA e PyCharm. O Toolbox instalado localmente é iniciado por `abrir toolbox`; os atalhos `abrir k6`, `abrir postman`, `abrir idea` e `abrir pycharm` também aceitam argumentos de projeto, por exemplo `abrir idea ~/projetos/meu-projeto`. Para outros programas executáveis encontrados no `PATH`, use `abrir <comando> [argumentos]`, por exemplo `abrir firefox`. Consulte `info abrir` e `.abrir-dev.sh`.
 
 ### Túneis
 

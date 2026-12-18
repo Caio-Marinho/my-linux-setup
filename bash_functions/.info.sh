@@ -17,6 +17,23 @@ unalias info 2>/dev/null
 # ==============================================================================
 info() {
     case "$1" in
+        go|golang)
+            echo ""
+            echo -e "\e[1;35m============================================================\e[0m"
+            echo -e "\e[1;36m             📖 GO — INSTALAÇÃO E MANUTENÇÃO              \e[0m"
+            echo -e "\e[1;35m============================================================\e[0m"
+            echo ""
+            echo -e "   Instalar pelo Snap: \e[1;36mbash ~/.bash_functions/.instalar.sh go\e[0m"
+            echo -e "   Atualizar somente Go: \e[1;36matualizar go\e[0m"
+            echo -e "   Ver versão: \e[1;36mgo version\e[0m"
+            echo -e "   Ver caminho do comando: \e[1;36mcommand -v go\e[0m"
+            echo -e "   Ver versão/canal instalado: \e[1;36msnap list go\e[0m"
+            echo -e "   Ver informações do Snap: \e[1;36msnap info go\e[0m"
+            echo -e "   Ver ambientes Go: \e[1;36mgo env GOROOT GOPATH\e[0m"
+            echo -e "   A instalação usa o canal Snap estável e confinamento clássico."
+            echo ""
+            ;;
+
         tcp)
             echo ""
             echo -e "\e[1;35m============================================================\e[0m"
@@ -78,7 +95,7 @@ info() {
             echo -e "\e[1;33m1. COMANDOS DO INSTALADOR:\e[0m"
             echo -e "   Instalar tudo: \e[1;36mbash ~/.bash_functions/.instalar.sh tudo\e[0m"
             echo -e "   Instalar um módulo: \e[1;36mbash ~/.bash_functions/.instalar.sh <módulo>\e[0m"
-            echo -e "   Módulos: sistema, conda, java, node, linguagens, bancos, visuais, codex, kubernetes, gcc"
+            echo -e "   Módulos: sistema, conda, java, node, go, linguagens, bancos, visuais, codex, kubernetes, gcc"
             echo -e "   Exemplo: \e[1;36mbash ~/.bash_functions/.instalar.sh bancos\e[0m"
             echo -e "   O instalador só instala ferramentas ausentes e usa APT/Snap conforme o pacote."
             echo ""
@@ -152,7 +169,8 @@ info() {
             echo ""
             echo -e "\e[1;33m1. COMANDO PRINCIPAL:\e[0m"
             echo -e "   Use: \e[1;36matualizar\e[0m"
-            echo -e "   Executa 10 etapas: sistema, Python/Conda, Java, Node.js/NPM, Scala/C#, bancos, ferramentas visuais, Codex, Kubernetes/Minikube/Kompose e GCC."
+            echo -e "   Executa 10 etapas: sistema (APT/Snap, incluindo Go), Python/Conda, Java, Node.js/NPM, Scala/C#, bancos, ferramentas visuais, Codex, Kubernetes/Minikube/Kompose e GCC."
+            echo -e "   Para atualizar apenas Go: \e[1;36matualizar go\e[0m (equivale a \e[36msudo snap refresh go\e[0m)."
             echo -e "   Se faltar uma ferramenta, \e[1;36matualizar\e[0m chama automaticamente o módulo de instalação correspondente."
             echo ""
             echo -e "\e[1;33m2. COMANDOS ORIGINAIS DAS 10 ETAPAS:\e[0m"
@@ -183,7 +201,7 @@ info() {
             echo ""
             echo -e "\e[1;33m3. INSTALAR OU REINSTALAR:\e[0m"
             echo -e "   • Tudo: \e[1;36mbash ~/.bash_functions/.instalar.sh tudo\e[0m"
-            echo -e "   • Módulos: \e[1;36msistema, conda, java, node, linguagens, bancos, visuais, codex, kubernetes, gcc\e[0m"
+            echo -e "   • Módulos: \e[1;36msistema, conda, java, node, go, linguagens, bancos, visuais, codex, kubernetes, gcc\e[0m"
             echo -e "   • Exemplo: \e[1;36mbash ~/.bash_functions/.instalar.sh kubernetes\e[0m"
             echo -e "   • Requer Ubuntu/WSL com APT, sudo e conexão com a internet; instala as ferramentas, mas não restaura dados nem ambientes Conda de projetos."
             echo -e "   • Conda usa Miniforge/conda-forge. No Conda já existente, termos pendentes geram uma pergunta antes da aceitação."
@@ -253,7 +271,7 @@ info() {
             echo ""
             echo -e "\e[1;33m2. COMO ABRIR NO LINUX/WSL:\e[0m"
             echo -e "   • Esses comandos são exemplos prontos para testar e aprender o comportamento do script no Linux/WSL"
-            echo -e "   • \e[1;36mabrir toolbox\e[0m — executa \e[1;36m~/.local/bin/bin/jetbrains-toolbox\e[0m ou o executável local do JetBrains Toolbox"
+            echo -e "   • \e[1;36mabrir toolbox\e[0m — executa \e[1;36m~/.local/opt/jetbrains-toolbox/bin/jetbrains-toolbox\e[0m"
             echo -e "   • \e[1;36mabrir mysql\e[0m — executa \e[1;36mmysql-workbench-community\e[0m ou \e[1;36mmysql-workbench\e[0m"
             echo -e "   • \e[1;36mabrir mongo\e[0m — executa \e[1;36mmongodb-compass --no-sandbox --disable-gpu\e[0m"
             echo -e "   • \e[1;36mabrir pgadmin\e[0m — abre o pgAdmin no navegador com \e[1;36mfirefox http://localhost/pgadmin4\e[0m e também pode ser usado para testar a abertura da interface web"

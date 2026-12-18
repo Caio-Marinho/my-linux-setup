@@ -139,6 +139,28 @@ instalar_node() {
     instalar_apt npm || { aviso 'NPM não está disponível nos repositórios APT.'; return 1; }
 }
 
+instalar_go() {
+    if ! command -v snap >/dev/null 2>&1; then
+        aviso 'Snap não está disponível; instale/configure o snapd antes de instalar Go.'
+        return 1
+    fi
+
+    if snap_instalado go; then
+        log "Go já está instalado pelo Snap: $(snap list go | awk 'NR == 2 {print $2}')"
+    else
+        log 'Instalando Go pelo Snap com confinamento clássico.'
+        sudo snap install go --classic || return 1
+    fi
+
+    [[ -d /snap/bin ]] && export PATH="/snap/bin:$PATH"
+    if command -v go >/dev/null 2>&1; then
+        go version
+    else
+        aviso 'O Snap instalou Go, mas o comando /snap/bin não está acessível neste shell.'
+        return 1
+    fi
+}
+
 instalar_linguagens() {
     if ! command -v dotnet >/dev/null 2>&1; then
         log 'Instalando .NET SDK LTS no perfil do usuário.'
@@ -257,7 +279,7 @@ instalar_gcc() {
 }
 
 case "$MODULE" in
-    tudo|all|sistema|conda|java|node|npm|linguagens|scala|dotnet|bancos|database|visuais|gui|codex|github|github-cli|gh|kubernetes|k8s|gcc|c) ;;
+    tudo|all|sistema|conda|java|node|npm|go|golang|linguagens|scala|dotnet|bancos|database|visuais|gui|codex|github|github-cli|gh|kubernetes|k8s|gcc|c) ;;
     *) aviso "Módulo desconhecido: $MODULE"; exit 2 ;;
 esac
 
@@ -273,6 +295,7 @@ case "$MODULE" in
         instalar_conda
         instalar_java
         instalar_node
+        instalar_go
         instalar_linguagens
         instalar_bancos
         instalar_visuais
@@ -285,6 +308,7 @@ case "$MODULE" in
     conda) instalar_conda ;;
     java) instalar_java ;;
     node|npm) instalar_node ;;
+    go|golang) instalar_go ;;
     linguagens|scala|dotnet) instalar_linguagens ;;
     bancos|database) instalar_bancos ;;
     visuais|gui) instalar_visuais ;;

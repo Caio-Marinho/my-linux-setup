@@ -50,16 +50,15 @@ abrir() {
 
     case "$escolha" in
         "toolbox")
+            local toolbox_bin="$HOME/.local/opt/jetbrains-toolbox/bin/jetbrains-toolbox"
             echo -e "➡️ \e[1;32mJetBrains Toolbox\e[0m"
-            echo -e "   \e[1;30mDisparando daemon gerenciador de IDEs da JetBrains (Logs ativos)...\e[0m"
+            echo -e "   \e[1;30mIniciando a instalação local do JetBrains Toolbox...\e[0m"
 
-            if [ -x ~/.local/bin/bin/jetbrains-toolbox ]; then
-                # Primeiro avisa que deu certo...
-                echo -e "   \e[1;32m✅ Executável disparado com sucesso.\e[0m"
-                # ...e logo em seguida joga o processo na tela liberando o terminal
-                ~/.local/bin/bin/jetbrains-toolbox &>/dev/null &
+            if [ -x "$toolbox_bin" ]; then
+                "$toolbox_bin" "${@:2}" >/dev/null 2>&1 &
+                echo -e "   \e[1;32m✅ Toolbox iniciado.\e[0m"
             else
-                echo -e "   \e[1;31m[ERRO] Executável do JetBrains Toolbox não encontrado no caminho esperado.\e[0m"
+                echo -e "   \e[1;31m[ERRO] Toolbox não encontrado em $toolbox_bin.\e[0m"
             fi
             ;;
 

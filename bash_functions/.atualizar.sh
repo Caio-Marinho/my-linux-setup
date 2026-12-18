@@ -39,9 +39,28 @@ _atualizar_instalar_modulo() {
     fi
 }
 
+_atualizar_go() {
+    if command -v snap >/dev/null 2>&1 && snap list go >/dev/null 2>&1; then
+        echo -e "   \e[1;30mAtualizando Go pelo Snap...\e[0m"
+        sudo snap refresh go || return 1
+        go version
+    elif command -v go >/dev/null 2>&1; then
+        echo -e "   \e[1;33m[AVISO] Go está instalado fora do Snap; a atualização automática do Go foi ignorada.\e[0m"
+        return 1
+    else
+        echo -e "   \e[1;33m[AVISO] Go não está instalado. Use 'bash ~/.bash_functions/.instalar.sh go'.\e[0m"
+        return 1
+    fi
+}
+
 # 3. FUNÇÃO PRINCIPAL DE ATUALIZAÇÃO
 atualizar() {
     local conda_prefix
+    if [[ "${1:-}" =~ ^(go|golang)$ ]]; then
+        _atualizar_go
+        return $?
+    fi
+
     echo ""
     echo -e "\e[1;35m============================================================\e[0m"
     echo -e "\e[1;34m    🔄 INICIANDO MANUTENÇÃO CRÍTICA DO SISTEMA (10 ETAPAS)   \e[0m"
@@ -53,7 +72,7 @@ atualizar() {
 
     # ETAPA 1: Sistema (APT e Snaps)
     echo -e "➡️ \e[1;32m[1/10] Sistema (APT & Snap)\e[0m"
-    echo -e "   \e[1;30mAtualizando repositórios, pacotes do sistema e pacotes Snap...\e[0m"
+    echo -e "   \e[1;30mAtualizando repositórios, pacotes do sistema e pacotes Snap (incluindo Go)...\e[0m"
     if ! command -v snap >/dev/null 2>&1; then _atualizar_instalar_modulo sistema || true; fi
     sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt clean
     # Atualiza o GitHub CLI pelo repositório oficial.
