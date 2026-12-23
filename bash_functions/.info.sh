@@ -17,6 +17,20 @@ unalias info 2>/dev/null
 # ==============================================================================
 info() {
     case "$1" in
+        limpar|apt)
+            echo ""
+            echo -e "\e[1;35m============================================================\e[0m"
+            echo -e "\e[1;36m             🧹 LIMPEZA DE PACOTES APT                    \e[0m"
+            echo -e "\e[1;35m============================================================\e[0m"
+            echo ""
+            echo -e "   Remover pacote(s): \e[1;36mlimpar remove <pacote> [pacote...]\e[0m"
+            echo -e "   Limpar todo o cache: \e[1;36mlimpar clean\e[0m"
+            echo -e "   Remover dependências órfãs: \e[1;36mlimpar autoremove\e[0m"
+            echo -e "   Limpar pacotes antigos do cache: \e[1;36mlimpar autoclean\e[0m"
+            echo -e "   As remoções mantêm a confirmação normal do APT."
+            echo ""
+            ;;
+
         go|golang)
             echo ""
             echo -e "\e[1;35m============================================================\e[0m"
@@ -52,11 +66,9 @@ info() {
             echo -e "   \e[1;30m💡 Localtonet:\e[0m \e[36m~/localtonet/localtonet --authtoken <AUTHTOKEN>\e[0m — inicia o túnel local para o banco"
             echo -e "   \e[1;30m💡 Ngrok:\e[0m \e[36mngrok tcp 3306\e[0m — cria um túnel TCP para a porta 3306"
             echo ""
-            echo -e "\e[1;33m2. DADOS PARA PREENCHER NO CLIENTE LOCALTONET (WORKBENCH):\e[0m"
-            echo -e "   • \e[1;32mHost:\e[0m  7dsnxp811g.localto.net"
-            echo -e "   • \e[1;32mPorta:\e[0m 11059 \e[1;31m(NÃO USE A PORTA 3306 NA INTERNET UNLESS LOCAL!)\e[0m"
-            echo -e "   • \e[1;32mUser:\e[0m  rede"
-            echo -e "   • \e[1;32mSenha:\e[0m 123"
+            echo -e "\e[1;33m2. DADOS DE CONEXÃO LOCALTONET (WORKBENCH):\e[0m"
+            echo -e "   Use o host, a porta e as credenciais exibidos na sua conta Localtonet e no cliente do banco."
+            echo -e "   Não coloque tokens nem senhas de conexão em arquivos públicos."
             echo ""
             echo -e "\e[1;33m3. REQUISITO LOCAL (CASO DÊ ERRO):\e[0m"
             echo -e "   O MySQL precisa estar rodando no WSL: \e[1;36msudo service mysql start\e[0m"
@@ -82,7 +94,7 @@ info() {
             echo ""
             echo -e "\e[1;33m3. REQUISITO LOCAL (PORTA DO SERVIDOR):\e[0m"
             echo -e "   Sua aplicação web (Node, Python, etc.) deve estar rodando na porta \e[1;32m3000\e[0m."
-            echo -e "Link (\e[1;36mhttps://amused-martin-sacred.ngrok-free.app/\e[0m)."
+            echo -e "   Use o endereço público que o ngrok mostrar nesta execução."
             echo ""
             ;;
 
@@ -170,8 +182,14 @@ info() {
             echo -e "\e[1;33m1. COMANDO PRINCIPAL:\e[0m"
             echo -e "   Use: \e[1;36matualizar\e[0m"
             echo -e "   Executa 10 etapas: sistema (APT/Snap, incluindo Go), Python/Conda, Java, Node.js/NPM, Scala/C#, bancos, ferramentas visuais, Codex, Kubernetes/Minikube/Kompose e GCC."
+            echo -e "   Atualizar somente pacotes APT já instalados: \e[1;36matualizar --only-upgrade pacote [pacote...]\e[0m."
+            echo -e "   Executar apenas a etapa APT completa: \e[1;36matualizar full-upgrade\e[0m."
             echo -e "   Para atualizar apenas Go: \e[1;36matualizar go\e[0m (equivale a \e[36msudo snap refresh go\e[0m)."
+            echo -e "   Ajuda do comando: \e[1;36matualizar --help\e[0m."
             echo -e "   Se faltar uma ferramenta, \e[1;36matualizar\e[0m chama automaticamente o módulo de instalação correspondente."
+            echo -e "   Nas segundas-feiras, o Bash interativo chama \e[1;36mdisparador_segunda\e[0m uma vez para iniciar a atualização geral."
+            echo -e "   A tentativa automática é registrada uma vez por dia e só guarda horário/status; a saída da atualização continua visível no terminal."
+            echo -e "   O comando \e[1;36matualizar\e[0m continua disponível manualmente em qualquer dia."
             echo ""
             echo -e "\e[1;33m2. COMANDOS ORIGINAIS DAS 10 ETAPAS:\e[0m"
             echo -e "   \e[1;36m[1/10] Sistema APT:\e[0m \e[36msudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt clean\e[0m"
@@ -250,6 +268,7 @@ info() {
             echo ""
             echo -e "   • \e[1;36minfo tcp\e[0m — guia do túnel TCP/Localtonet/MySQL"
             echo -e "   • \e[1;36minfo web\e[0m — guia do túnel HTTP/ngrok"
+            echo -e "   • \e[1;36minfo limpar\e[0m — remoção de pacotes e limpeza do cache APT"
             echo -e "   • \e[1;36minfo instalar\e[0m — manual detalhado com os comandos originais de instalação"
             echo -e "   • \e[1;36minfo atualizar\e[0m — manutenção do sistema e atualizações"
             echo -e "   • \e[1;36minfo recarregar\e[0m — reaplica o shell atual"
@@ -325,6 +344,7 @@ info() {
 
         *)
             echo -e "   Opções disponíveis:"
+            echo -e "   • \e[1;36minfo limpar\e[0m"
             echo -e "   • \e[1;36minfo tcp\e[0m"
             echo -e "   • \e[1;36minfo web\e[0m"
             echo -e "   • \e[1;36minfo instalar\e[0m"

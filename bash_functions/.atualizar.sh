@@ -56,10 +56,45 @@ _atualizar_go() {
 # 3. FUNÇÃO PRINCIPAL DE ATUALIZAÇÃO
 atualizar() {
     local conda_prefix
-    if [[ "${1:-}" =~ ^(go|golang)$ ]]; then
-        _atualizar_go
-        return $?
-    fi
+    case "${1:-}" in
+        go|golang)
+            # Mantém a atualização isolada do Go pelo Snap.
+            _atualizar_go
+            return $?
+            ;;
+        --only-upgrade)
+            # Atualiza os pacotes APT informados sem instalar pacotes ausentes.
+            shift
+            if (($# == 0)); then
+                echo "Uso: atualizar --only-upgrade <pacote> [pacote...]" >&2
+                return 2
+            fi
+            echo "Atualizando somente os pacotes APT indicados, se já estiverem instalados..."
+            sudo apt update && sudo apt install --only-upgrade "$@"
+            return $?
+            ;;
+        full-upgrade)
+            # Executa somente a parte APT da manutenção geral.
+            if (($# != 1)); then
+                echo "Uso: atualizar full-upgrade" >&2
+                return 2
+            fi
+            echo "Executando a etapa APT completa..."
+            sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove -y && sudo apt clean
+            return $?
+            ;;
+        --help|-h|help)
+            echo "Uso: atualizar [go|--only-upgrade <pacote> [pacote...]|full-upgrade]"
+            return 0
+            ;;
+        '')
+            ;;
+        *)
+            echo "Argumento desconhecido: $1" >&2
+            echo "Uso: atualizar [go|--only-upgrade <pacote> [pacote...]|full-upgrade]" >&2
+            return 2
+            ;;
+    esac
 
     echo ""
     echo -e "\e[1;35m============================================================\e[0m"

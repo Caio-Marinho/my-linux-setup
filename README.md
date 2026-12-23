@@ -9,6 +9,8 @@ Esta pasta reúne scripts pessoais para abrir ferramentas de desenvolvimento, cr
 | `.info.sh` | Define `info`, com instruções e comandos detalhados para instalação e atualização. |
 | `.instalar.sh` | Instala ferramentas e dependências por módulo. É executado com `bash`. |
 | `.atualizar.sh` | Atualiza sistema e ferramentas; quando um módulo necessário não está instalado, tenta instalá-lo com `.instalar.sh`. Define também `recarregar` e o alias `recarga`. |
+| `.disparador_segunda.sh` | Executa `atualizar` automaticamente uma vez por segunda-feira em uma sessão Bash interativa; registra apenas data, horário e status e usa um lock para evitar duplicidade. |
+| `.limpar.sh` | Define `limpar` para remover pacotes e limpar o cache do APT. |
 | `.reduzir-ram.sh` | Define `reduzir-ram` para inspecionar e reduzir o uso de memória no WSL e no Windows hospedeiro. |
 | `.abrir-dev.sh` | Define `abrir` e `abrir-dev` para iniciar aplicativos de desenvolvimento, principalmente em WSL2. |
 | `.tunnels.sh` | Define os comandos `tunnel` e `tunel` para operações de túnel. |
@@ -21,9 +23,16 @@ Adicione estas linhas ao `~/.bashrc`:
 ```bash
 source "$HOME/.bash_functions/.info.sh"
 source "$HOME/.bash_functions/.atualizar.sh"
+source "$HOME/.bash_functions/.disparador_segunda.sh"
+source "$HOME/.bash_functions/.limpar.sh"
 source "$HOME/.bash_functions/.abrir-dev.sh"
 source "$HOME/.bash_functions/.tunnels.sh"
 source "$HOME/.bash_functions/.export.sh"
+
+# Só dispara a atualização automática em uma sessão interativa.
+if [[ $- == *i* ]]; then
+    disparador_segunda
+fi
 ```
 
 Depois, carregue a configuração nesta sessão:
@@ -42,6 +51,7 @@ O comando `info` mostra a ajuda disponível:
 info                 # menu geral
 info instalar        # módulos e comandos originais de instalação
 info atualizar       # etapas e comandos originais de atualização
+info limpar          # remoção de pacotes e limpeza do cache APT
 ```
 
 ## Instalar ferramentas
@@ -71,9 +81,29 @@ O script foi preparado para Ubuntu/WSL com Bash, APT, `sudo` e acesso à interne
 
 ```bash
 atualizar
+atualizar --only-upgrade pacote [pacote...]
+atualizar full-upgrade
+atualizar go
+atualizar --help
 ```
 
-O fluxo exibe dez etapas: sistema e Snap (incluindo Go), Conda, Java, Node.js, Scala/.NET, bancos de dados, aplicativos gráficos, Codex CLI, Kubernetes e GCC. O comando `atualizar go` atualiza apenas o Go pelo Snap; o comando geral `atualizar` atualiza Go junto com os demais Snaps. Para módulos ausentes, tenta chamar o instalador correspondente. Alguns comandos de sistema podem pedir a senha do `sudo`; o Conda pode pedir a aceitação interativa dos termos dos canais configurados. Veja `info atualizar` e `info go` para os comandos detalhados.
+Sem argumento, o fluxo exibe dez etapas: sistema e Snap (incluindo Go), Conda, Java, Node.js, Scala/.NET, bancos de dados, aplicativos gráficos, Codex CLI, Kubernetes e GCC. `atualizar --only-upgrade pacote [pacote...]` atualiza apenas os pacotes APT indicados e não instala pacotes novos; o APT ignora os que não estiverem instalados. `atualizar full-upgrade` executa somente a etapa APT: atualização das listas, `full-upgrade`, remoção automática de dependências e limpeza do cache. `atualizar go` atualiza apenas o Go pelo Snap. Para módulos ausentes, o fluxo geral tenta chamar o instalador correspondente. Alguns comandos podem pedir a senha do `sudo`; o Conda pode pedir aceitação interativa dos termos dos canais configurados. Veja `info atualizar` e `info go` para os comandos detalhados.
+
+Ao abrir um Bash interativo na segunda-feira, o `~/.bashrc` chama `disparador_segunda`, que executa a atualização geral automaticamente. O arquivo `~/.local/state/disparadores/tarefa_segunda.log` guarda apenas data, horário e status; a saída de `atualizar` permanece visível no terminal. Qualquer tentativa registrada impede uma segunda chamada automática no mesmo dia. A atualização pode pedir a senha do `sudo` ou interação com o Conda. O comando `atualizar` permanece disponível para execução manual em qualquer dia.
+
+## Limpeza de pacotes APT
+
+Use `limpar` com a operação desejada:
+
+```bash
+limpar remove pacote             # remove um pacote (pode listar vários)
+limpar clean                     # limpa todo o cache local de pacotes
+limpar autoremove                # remove dependências que não são mais necessárias
+limpar autoclean                 # remove arquivos antigos do cache
+limpar ajuda                     # mostra os comandos disponíveis
+```
+
+As operações de remoção mantêm a confirmação normal do APT; a função não acrescenta `-y`.
 
 Para recarregar as funções e aliases definidos nesta pasta:
 
